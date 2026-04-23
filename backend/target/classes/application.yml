@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: project-bolt-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/project_bolt}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:change-me-change-me-change-me-change-me}
+    jwt-expiration-ms: ${JWT_EXPIRATION_MS:86400000}
